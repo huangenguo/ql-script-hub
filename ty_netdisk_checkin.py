@@ -371,7 +371,10 @@ def main():
         notify_user("天翼云盘签到失败", error_msg)
         return
     
-    # 解析多账号
+    # 解析多账号（支持 & 和换行符分隔）
+    ty_username_env = ty_username_env.replace('\n', '&').replace('\r', '')
+    ty_password_env = ty_password_env.replace('\n', '&').replace('\r', '')
+    
     usernames = [u.strip() for u in ty_username_env.split('&') if u.strip()]
     passwords = [p.strip() for p in ty_password_env.split('&') if p.strip()]
     
